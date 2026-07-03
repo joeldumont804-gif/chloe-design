@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chloé Design — Housses de siège sur mesure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --espresso:#241A14;
+    --espresso-soft:#2E211A;
+    --saddle:#8B4A2B;
+    --saddle-light:#B5713F;
+    --cream:#F3E9D8;
+    --cream-dim:#E4D5BC;
+    --brass:#B08D57;
+    --oxblood:#6E2A32;
+    --oxblood-light:#8A3540;
+    --ink:#241A14;
+
+    --display: 'Fraunces', serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  /* ---------- stitch motif (signature element) ---------- */
+  .stitch-line{
+    height:2px;
+    background-image:repeating-linear-gradient(90deg, var(--brass) 0 10px, transparent 10px 20px);
+    opacity:.6;
+  }
+  .stitch-v{
+    width:2px;
+    background-image:repeating-linear-gradient(180deg, var(--brass) 0 8px, transparent 8px 16px);
+  }
+  .spine{
+    position:fixed;
+    left:calc(50% - 590px);
+    top:0;
+    bottom:0;
+    width:2px;
+    z-index:0;
+    display:none;
+  }
+  @media(min-width:1280px){ .spine{display:block;} }
+
+  ::selection{background:var(--brass);color:var(--espresso);}
+
+  :focus-visible{outline:2px solid var(--oxblood);outline-offset:3px;}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,233,216,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--cream-dim);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 32px;
+  }
+  .logo{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.35rem;
+    letter-spacing:.01em;
+    display:flex;align-items:baseline;gap:6px;
+  }
+  .logo em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--saddle);
+  }
+  .nav-links{
+    display:flex;gap:36px;
+    font-size:.92rem;
+    font-weight:500;
+    letter-spacing:.02em;
+  }
+  .nav-links a{
+    position:relative;
+    padding-bottom:4px;
+    transition:color .2s;
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute;left:0;bottom:0;
+    width:0;height:1px;background:var(--saddle);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--espresso);
+    color:var(--cream);
+    padding:11px 22px;
+    border-radius:2px;
+    font-size:.85rem;
+    font-weight:600;
+    letter-spacing:.03em;
+    transition:background .2s, transform .2s;
+  }
+  .nav-cta:hover{background:var(--oxblood);}
+  .menu-btn{display:none;font-size:1.6rem;background:none;color:var(--ink);}
+
+  @media(max-width:860px){
+    .nav-links{display:none;}
+    .menu-btn{display:block;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:96px 0 80px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:56px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:.78rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--saddle);
+    display:flex;align-items:center;gap:12px;
+    margin-bottom:22px;
+  }
+  .eyebrow .dash{width:28px;height:1px;background:var(--saddle);}
+
+  h1{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(2.4rem,4.4vw,3.85rem);
+    line-height:1.05;
+    letter-spacing:-.01em;
+    max-width:14ch;
+  }
+  h1 .accent{
+    font-style:italic;
+    font-weight:500;
+    color:var(--saddle);
+  }
+  .hero p.lead{
+    margin-top:26px;
+    font-size:1.12rem;
+    color:#4A3A2E;
+    max-width:44ch;
+  }
+  .hero-actions{
+    margin-top:38px;
+    display:flex;gap:18px;flex-wrap:wrap;align-items:center;
+  }
+  .btn-primary{
+    background:var(--oxblood);
+    color:var(--cream);
+    padding:15px 30px;
+    border-radius:2px;
+    font-weight:600;
+    font-size:.94rem;
+    letter-spacing:.02em;
+    transition:background .2s, transform .15s;
+    display:inline-block;
+  }
+  .btn-primary:hover{background:var(--oxblood-light);transform:translateY(-1px);}
+  .btn-ghost{
+    font-weight:600;
+    font-size:.94rem;
+    padding:15px 6px;
+    border-bottom:1px solid var(--ink);
+    transition:opacity .2s;
+  }
+  .btn-ghost:hover{opacity:.6;}
+
+  .hero-stats{
+    display:flex;gap:34px;margin-top:56px;
+    font-family:var(--mono);
+  }
+  .hero-stats div{border-left:2px solid var(--brass);padding-left:14px;}
+  .hero-stats b{display:block;font-family:var(--display);font-size:1.7rem;font-weight:600;}
+  .hero-stats span{font-size:.72rem;color:#6b5a4a;letter-spacing:.03em;}
+
+  /* seat illustration */
+  .seat-art{
+    position:relative;
+    aspect-ratio:4/5;
+    background:var(--espresso);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .seat-art svg{width:100%;height:100%;}
+
+  /* ---------- section shell ---------- */
+  section{padding:100px 0;position:relative;}
+  .section-head{
+    max-width:640px;
+    margin-bottom:64px;
+  }
+  .section-head .eyebrow{margin-bottom:16px;}
+  h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(1.9rem,3vw,2.6rem);
+    letter-spacing:-.01em;
+  }
+  h2 .accent{font-style:italic;font-weight:500;color:var(--saddle);}
+  .section-head p{
+    margin-top:18px;
+    color:#4A3A2E;
+    font-size:1.05rem;
+    max-width:52ch;
+  }
+
+  /* ---------- materials / swatches ---------- */
+  .materials{background:var(--espresso);color:var(--cream);}
+  .materials .section-head p{color:#C9B79A;}
+  .materials .eyebrow{color:var(--brass);}
+  .swatch-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:rgba(243,233,216,.14);
+    border:1px solid rgba(243,233,216,.14);
+  }
+  .swatch{
+    background:var(--espresso);
+    padding:30px 26px 26px;
+    transition:background .25s;
+  }
+  .swatch:hover{background:var(--espresso-soft);}
+  .swatch-tile{
+    height:120px;
+    border-radius:4px;
+    margin-bottom:22px;
+    position:relative;
+    border:1px solid rgba(243,233,216,.18);
+  }
+  .tile-nappa{background:
+    radial-gradient(120% 140% at 20% 20%, rgba(255,255,255,.10), transparent 55%),
+    repeating-radial-gradient(circle at 30% 40%, rgba(0,0,0,.12) 0 1px, transparent 1px 6px),
+    linear-gradient(135deg,#7A4326,#5A2F19);}
+  .tile-tech{background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.18) 0 2px, transparent 2px 6px),
+    #46392C;}
+  .tile-neo{background:
+    repeating-linear-gradient(22deg, rgba(255,255,255,.08) 0 4px, transparent 4px 14px),
+    #2F3C3C;}
+  .tile-alc{background:
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.5) 0, transparent 1px),
+    radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,.4) 0, transparent 1px),
+    radial-gradient(1px 1px at 80% 20%, rgba(255,255,255,.35) 0, transparent 1px),
+    radial-gradient(1px 1px at 40% 85%, rgba(255,255,255,.4) 0, transparent 1px),
+    #4A3B4E;
+    background-size:26px 26px, 26px 26px, 26px 26px, 26px 26px, cover;}
+  .swatch h3{
+    font-family:var(--display);
+    font-size:1.15rem;font-weight:600;margin-bottom:8px;
+  }
+  .swatch p{
+    font-size:.9rem;color:#B9A88C;margin-bottom:14px;
+  }
+  .swatch-meta{
+    font-family:var(--mono);
+    font-size:.72rem;color:var(--brass);
+    display:flex;justify-content:space-between;
+    border-top:1px solid rgba(243,233,216,.14);
+    padding-top:12px;
+  }
+
+  /* ---------- process ---------- */
+  .process-list{counter-reset:step;}
+  .process-item{
+    counter-increment:step;
+    display:grid;
+    grid-template-columns:90px 1fr;
+    gap:28px;
+    padding:34px 0;
+    border-top:1px solid var(--cream-dim);
+  }
+  .process-item:last-child{border-bottom:1px solid var(--cream-dim);}
+  .process-item::before{
+    content:counter(step,decimal-leading-zero);
+    font-family:var(--mono);
+    font-size:1.1rem;
+    color:var(--saddle);
+    align-self:start;
+    padding-top:4px;
+  }
+  .process-item h3{
+    font-family:var(--display);
+    font-size:1.35rem;font-weight:600;margin-bottom:8px;
+  }
+  .process-item p{color:#4A3A2E;max-width:60ch;}
+  .process-item .tag{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:.7rem;
+    letter-spacing:.05em;
+    color:var(--brass);
+    margin-top:12px;
+    border:1px solid var(--brass);
+    padding:4px 10px;
+    border-radius:20px;
+  }
+
+  /* ---------- gallery band ---------- */
+  .band{
+    background:var(--saddle);
+    color:var(--cream);
+    padding:64px 0;
+  }
+  .band .wrap{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:32px;
+  }
+  .band-stat b{
+    font-family:var(--display);
+    font-size:2.4rem;font-weight:600;display:block;
+  }
+  .band-stat span{
+    font-family:var(--mono);
+    font-size:.76rem;letter-spacing:.03em;
+    color:#F0DCC5;
+  }
+
+  /* ---------- testimonial ---------- */
+  .quote-block{
+    max-width:760px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .quote-block svg{margin:0 auto 24px;}
+  .quote-block p.quote{
+    font-family:var(--display);
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.3rem,2.4vw,1.7rem);
+    line-height:1.4;
+  }
+  .quote-block .who{
+    margin-top:26px;
+    font-family:var(--mono);
+    font-size:.8rem;
+    color:var(--saddle);
+    letter-spacing:.02em;
+  }
+
+  /* ---------- CTA / contact ---------- */
+  .contact{
+    background:var(--espresso);
+    color:var(--cream);
+  }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+  }
+  .contact h2{color:var(--cream);}
+  .contact .section-head p{color:#C9B79A;}
+  .contact-info{margin-top:36px;display:flex;flex-direction:column;gap:22px;}
+  .contact-info div{display:flex;gap:16px;align-items:flex-start;}
+  .contact-info b{
+    font-family:var(--mono);
+    font-size:.72rem;
+    color:var(--brass);
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    display:block;margin-bottom:4px;
+  }
+  form{display:flex;flex-direction:column;gap:18px;}
+  .field{display:flex;flex-direction:column;gap:8px;}
+  .field label{
+    font-family:var(--mono);
+    font-size:.72rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--brass);
+  }
+  .field input, .field select, .field textarea{
+    background:transparent;
+    border:none;
+    border-bottom:1px solid rgba(243,233,216,.3);
+    color:var(--cream);
+    padding:10px 2px;
+    font-family:var(--body);
+    font-size:1rem;
+    transition:border-color .2s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--brass);
+    outline:none;
+  }
+  .field select option{color:#111;}
+  .field textarea{resize:vertical;min-height:70px;}
+  .submit-row{
+    margin-top:6px;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  }
+  .form-note{font-size:.82rem;color:#B9A88C;}
+  .form-success{
+    display:none;
+    font-family:var(--mono);
+    font-size:.85rem;
+    color:#C9E4B0;
+    border:1px solid #C9E4B0;
+    padding:12px 16px;border-radius:2px;
+  }
+  .form-success.show{display:block;}
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--ink);
+    color:#C9B79A;
+    padding:56px 0 30px;
+    font-size:.88rem;
+  }
+  .footer-top{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;
+    padding-bottom:36px;
+    border-bottom:1px solid rgba(243,233,216,.12);
+  }
+  .footer-cols{display:flex;gap:64px;flex-wrap:wrap;}
+  .footer-col h4{
+    font-family:var(--mono);
+    font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--brass);margin-bottom:14px;
+  }
+  .footer-col a{display:block;margin-bottom:9px;color:#C9B79A;transition:color .2s;}
+  .footer-col a:hover{color:var(--cream);}
+  .footer-bottom{
+    padding-top:26px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-family:var(--mono);
+    font-size:.74rem;
+    color:#8A7860;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media(prefers-reduced-motion:reduce){
+    .reveal{transition:none;opacity:1;transform:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .seat-art{order:-1;aspect-ratio:16/10;}
+    .swatch-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:1fr;gap:40px;}
+    .process-item{grid-template-columns:50px 1fr;}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 20px;}
+    .swatch-grid{grid-template-columns:1fr;}
+    .hero-stats{flex-wrap:wrap;row-gap:20px;}
+    .band .wrap{gap:26px;}
+  }
+
+  /* mobile menu */
+  .mobile-menu{
+    display:none;
+    position:fixed;inset:0;
+    background:var(--espresso);
+    color:var(--cream);
+    z-index:60;
+    flex-direction:column;
+    padding:28px 28px;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:50px;}
+  .mobile-menu a{
+    font-family:var(--display);
+    font-size:1.7rem;font-weight:500;
+    padding:14px 0;
+    border-bottom:1px solid rgba(243,233,216,.15);
+  }
+  .mobile-menu .nav-cta{margin-top:30px;text-align:center;}
+</style>
+</head>
+<body>
+
+<div class="spine stitch-v"></div>
+
+<header>
+  <div class="nav wrap">
+    <a href="#top" class="logo">Chloé<em>Design</em></a>
+    <nav class="nav-links">
+      <a href="#matieres">Matières</a>
+      <a href="#surmesure">Sur-mesure</a>
+      <a href="#atelier">Atelier</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Demander un devis</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-top">
+    <span class="logo">Chloé<em>Design</em></span>
+    <button id="closeMenu" style="font-size:1.8rem;color:var(--cream);" aria-label="Fermer le menu">✕</button>
+  </div>
+  <a href="#matieres">Matières</a>
+  <a href="#surmesure">Sur-mesure</a>
+  <a href="#atelier">Atelier</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="nav-cta">Demander un devis</a>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dash"></span> Confection sur mesure</div>
+        <h1>La housse cousue pour <span class="accent">votre</span> siège, pas pour n'importe lequel.</h1>
+        <p class="lead">Chloé Design relève le patron exact de votre véhicule avant de couper la moindre pièce de matière. Résultat&nbsp;: un ajustement millimétré, une couture sellier renforcée, et un intérieur qui vous ressemble.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Demander un devis gratuit</a>
+          <a href="#surmesure" class="btn-ghost">Voir le processus →</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>1&nbsp;240+</b><span>Modèles patronnés</span></div>
+          <div><b>4</b><span>Matières au choix</span></div>
+          <div><b>7&nbsp;jours</b><span>Délai moyen atelier</span></div>
+        </div>
+      </div>
+
+      <div class="seat-art reveal">
+        <svg viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="500" fill="#241A14"/>
+          <!-- seat backrest -->
+          <path d="M90 60 Q90 20 150 20 H250 Q310 20 310 60 V260 Q310 300 270 310 L260 340 H140 L130 310 Q90 300 90 260 Z"
+                fill="#3A2A1E" stroke="#B08D57" stroke-width="1.5"/>
+          <!-- seat base -->
+          <path d="M70 330 Q70 300 110 295 H290 Q330 300 330 330 V420 Q330 460 290 470 H110 Q70 460 70 420 Z"
+                fill="#42301F" stroke="#B08D57" stroke-width="1.5"/>
+          <!-- stitch lines backrest -->
+          <path d="M115 45 Q115 40 150 40 H250 Q285 40 285 45 V255 Q285 280 262 288"
+                stroke="#D7B98A" stroke-width="1.4" stroke-dasharray="4 5" fill="none"/>
+          <path d="M115 45 V255 Q115 280 138 288" stroke="#D7B98A" stroke-width="1.4" stroke-dasharray="4 5" fill="none"/>
+          <line x1="200" y1="38" x2="200" y2="292" stroke="#D7B98A" stroke-width="1.4" stroke-dasharray="4 5"/>
+          <!-- stitch lines base -->
+          <path d="M95 320 Q95 312 118 310 H282 Q305 312 305 320 V415 Q305 445 280 452 H120 Q95 445 95 415 Z"
+                stroke="#D7B98A" stroke-width="1.4" stroke-dasharray="4 5" fill="none"/>
+          <line x1="200" y1="308" x2="200" y2="453" stroke="#D7B98A" stroke-width="1.4" stroke-dasharray="4 5"/>
+          <!-- headrest posts -->
+          <rect x="150" y="0" width="10" height="24" rx="3" fill="#B08D57"/>
+          <rect x="240" y="0" width="10" height="24" rx="3" fill="#B08D57"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="stitch-line"></div></div>
+
+  <!-- MATIERES -->
+  <section id="matieres" class="materials">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="dash"></span> Le nuancier atelier</div>
+        <h2>Quatre matières, <span class="accent">une seule</span> exigence&nbsp;: tenir la route.</h2>
+        <p>Chaque housse est testée à l'abrasion, à la lumière et à l'humidité avant d'entrer en production. Touchez, comparez, choisissez.</p>
+      </div>
+      <div class="swatch-grid reveal">
+        <div class="swatch">
+          <div class="swatch-tile tile-nappa"></div>
+          <h3>Cuir Nappa</h3>
+          <p>Grain pleine fleur, patine naturelle dans le temps. Le choix berline &amp; SUV premium.</p>
+          <div class="swatch-meta"><span>60 000 cycles</span><span>Réf. NP‑01</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-tile tile-tech"></div>
+          <h3>Tissu Technique</h3>
+          <p>Tissage serré certifié Oeko-Tex, respirant, résistant aux taches du quotidien.</p>
+          <div class="swatch-meta"><span>45 000 cycles</span><span>Réf. TT‑02</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-tile tile-neo"></div>
+          <h3>Néoprène Sport</h3>
+          <p>Élasticité 4 sens, évacue l'humidité. Pensé pour les trajets actifs et le sport auto.</p>
+          <div class="swatch-meta"><span>Étanche IPX4</span><span>Réf. NS‑03</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-tile tile-alc"></div>
+          <h3>Alcantara</h3>
+          <p>Toucher velours, finition compétition. Surpiqûre contrastée disponible.</p>
+          <div class="swatch-meta"><span>Ultra léger</span><span>Réf. AL‑04</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="surmesure">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="dash"></span> Méthode</div>
+        <h2>Le sur-mesure en <span class="accent">trois</span> étapes</h2>
+        <p>Pas de taille "universelle" qui flotte ou qui tire. Chaque housse suit le relevé exact de votre siège, portière comprise.</p>
+      </div>
+      <div class="process-list reveal">
+        <div class="process-item">
+          <div>
+            <h3>Relevé du siège</h3>
+            <p>Vous indiquez la marque, le modèle et l'année du véhicule. Notre équipe consulte le patron correspondant ou se déplace pour prendre les mesures si le modèle est inédit.</p>
+            <span class="tag">15 min</span>
+          </div>
+        </div>
+        <div class="process-item">
+          <div>
+            <h3>Choix matière &amp; finition</h3>
+            <p>Vous sélectionnez la matière, la couleur de surpiqûre et les options (accoudoir, airbag latéral, poche arrière) directement avec un conseiller.</p>
+            <span class="tag">Sous 48h</span>
+          </div>
+        </div>
+        <div class="process-item">
+          <div>
+            <h3>Confection &amp; pose</h3>
+            <p>La housse est coupée, cousue en piqûre sellier double fil, puis livrée avec notice de pose ou installée en atelier partenaire.</p>
+            <span class="tag">5 à 7 jours</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND -->
+  <section class="band" id="atelier">
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px;">
+      <div class="band-stat"><b>12 ans</b><span>D'expérience en confection auto</span></div>
+      <div class="band-stat"><b>98%</b><span>Clients satisfaits de l'ajustement</span></div>
+      <div class="band-stat"><b>2 ans</b><span>Garantie couture &amp; matière</span></div>
+      <div class="band-stat"><b>30+</b><span>Marques de véhicules couvertes</span></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section>
+    <div class="wrap">
+      <div class="quote-block reveal">
+        <svg width="34" height="26" viewBox="0 0 34 26" fill="none"><path d="M0 26V15.6C0 6.6 5.2 1 13.4 0L14.6 3.6C9.6 5 7 8 7 12H13.4V26H0ZM19.4 26V15.6C19.4 6.6 24.6 1 32.8 0L34 3.6C29 5 26.4 8 26.4 12H32.8V26H19.4Z" fill="#8B4A2B"/></svg>
+        <p class="quote">On m'a demandé la marque, le modèle, même l'année exacte de mon utilitaire. Trois semaines plus tard, la housse épousait le siège comme si elle sortait d'usine.</p>
+        <div class="who">— Client, propriétaire d'un utilitaire de flotte</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <div class="eyebrow"><span class="dash"></span> Devis gratuit</div>
+        <h2>Parlons de votre <span class="accent">véhicule</span></h2>
+        <p>Renseignez le modèle et vos préférences de matière — un conseiller revient vers vous sous 24h ouvrées avec un tarif précis.</p>
+        <div class="contact-info">
+          <div>
+            <div><b>Atelier</b>Sur rendez-vous, du lundi au samedi</div>
+          </div>
+          <div>
+            <div><b>Téléphone</b>+228 00 00 00 00</div>
+          </div>
+          <div>
+            <div><b>E-mail</b>contact@chloedesign.example</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <form id="quoteForm">
+          <div class="field">
+            <label for="name">Nom complet</label>
+            <input id="name" type="text" required placeholder="Votre nom">
+          </div>
+          <div class="field">
+            <label for="phone">Téléphone</label>
+            <input id="phone" type="tel" required placeholder="+228 ...">
+          </div>
+          <div class="field">
+            <label for="vehicle">Marque &amp; modèle du véhicule</label>
+            <input id="vehicle" type="text" required placeholder="Ex. Toyota RAV4 2021">
+          </div>
+          <div class="field">
+            <label for="material">Matière souhaitée</label>
+            <select id="material">
+              <option>Cuir Nappa</option>
+              <option>Tissu Technique</option>
+              <option>Néoprène Sport</option>
+              <option>Alcantara</option>
+              <option>Je ne sais pas encore</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Précisions (optionnel)</label>
+            <textarea id="message" placeholder="Nombre de sièges, couleur, délai souhaité…"></textarea>
+          </div>
+          <div class="submit-row">
+            <button type="submit" class="btn-primary">Envoyer la demande</button>
+            <span class="form-note">Réponse sous 24h ouvrées.</span>
+          </div>
+          <div class="form-success" id="formSuccess">✓ Demande envoyée. Un conseiller vous recontacte sous 24h.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <span class="logo">Chloé<em>Design</em></span>
+        <p style="margin-top:14px;max-width:32ch;color:#8A7860;">Housses de siège sur mesure, cousues à la commande.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="#matieres">Matières</a>
+          <a href="#surmesure">Sur-mesure</a>
+          <a href="#atelier">Atelier</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="tel:+22800000000">+228 00 00 00 00</a>
+          <a href="mailto:contact@chloedesign.example">contact@chloedesign.example</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Chloé Design. Tous droits réservés.</span>
+      <span>Confection artisanale — patrons déposés</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const closeMenu = document.getElementById('closeMenu');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+  closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // fake form submit
+  const form = document.getElementById('quoteForm');
+  const success = document.getElementById('formSuccess');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    success.classList.add('show');
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
